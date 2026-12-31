@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a pet feeder",
+        "menu_options": {
+          "qr": "Scan a QR code (easy)",
+          "manual": "Enter the details by hand"
+        }
+      },
+      "qr": {
+        "title": "User code",
+        "description": "The feeder must already work in the Smart Life or Tuya Smart app. In the app, open Me > Settings > Account and Security > User Code.",
+        "data": {
+          "user_code": "User code"
+        }
+      },
+      "scan": {
+        "title": "Scan the QR code",
+        "description": "Scan this code with the scanner in the app and confirm. Then select Submit. The sign-in is used once, to read the key of the feeder, and is not stored.",
+        "data": {
+          "qr": "QR code"
+        }
+      },
+      "pick": {
+        "title": "Choose the feeder",
+        "description": "The feeder may accept only one local connection. Disable it in Tuya Local or LocalTuya first. Finding its address can take 20 seconds.",
+        "data": {
+          "device_id": "Feeder"
+        }
+      },
+      "address": {
+        "title": "Address of the feeder",
+        "description": "If the field is empty, look up the IP address in your router. Reserve this address for the feeder there.",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "manual": {
+        "title": "Enter the details",
+        "description": "The feeder may accept only one local connection. Disable it in Tuya Local or LocalTuya first.",
+        "data": {
+          "model": "Model",
+          "host": "IP address",
+          "device_id": "Device ID",
+          "local_key": "Local key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "description": "The local key changes when the feeder is paired again. Leave it empty to keep the current one.",
+        "data": {
+          "host": "IP address",
+          "local_key": "New local key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The feeder cannot be reached at this address.",
+      "invalid_auth": "The local key does not fit this feeder.",
+      "user_code": "Tuya did not accept this user code.",
+      "not_scanned": "The code has not been scanned and confirmed yet, or it has expired.",
+      "cloud": "Tuya cannot be reached."
+    },
+    "abort": {
+      "already_configured": "This feeder is already set up.",
+      "reconfigure_successful": "The connection has been changed.",
+      "no_feeders": "There is no pet feeder in this account.",
+      "unsupported": "{name} is not supported yet. To request it, open an issue with this information.\n\nProduct ID: {product_id}\n\n{data_points}"
+    }
+  },
+  "config_subentries": {
+    "meal": {
+      "entry_type": "Meals",
+      "initiate_flow": {
+        "user": "Meals"
+      },
+      "step": {
+        "user": {
+          "title": "Meals",
+          "description": "Changes take effect when you press **Save**. If the feeder is not connected, they are sent once it is.",
+          "data": {
+            "meals": "Meal list"
+          },
+          "submit": "Save"
+        }
+      },
+      "error": {
+        "no_time": "Enter the time of every meal.",
+        "same_time": "Two meals cannot be at the same time.",
+        "no_days": "Choose at least one day for every meal.",
+        "every_day": "Do not choose other days together with “Every day”.",
+        "too_many": "The feeder can hold up to {max_meals} meals."
+      },
+      "abort": {
+        "saved": "Meals saved."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "Edit the meals with the **Meals** button on the integration page.",
+        "data": {
+          "meals_by": "Who gives the meals?",
+          "battery_limit": "Battery limit for Automatic",
+          "late_meals": "Give a missed meal late?",
+          "desiccant_days": "Remind to replace the desiccant",
+          "cleaning_days": "Remind to clean the feeder"
+        },
+        "data_description": {
+          "meals_by": "**Automatic:** The feeder while its battery is good, Home Assistant when the battery is low.\n\n**Feeder:** The plan runs inside the feeder, also while Home Assistant or the network is down.\n\n**Home Assistant:** The plan in the feeder is switched off. Before Home Assistant stops or restarts it hands the meals to the feeder, and takes them back afterwards.",
+          "battery_limit": "Home Assistant gives the meals once the battery is below this, or the feeder reports a low battery. The feeder takes over again 10 points above it. Nothing changes while the feeder reports no battery level.",
+          "late_meals": "If Home Assistant was off or the feeder was not connected at the time of a meal, Home Assistant gives it once as soon as it can, up to this long after. Later you only get a notification.",
+          "desiccant_days": "The days are counted from the last press of **Desiccant replaced**.",
+          "cleaning_days": "The days are counted from the last press of **Feeder cleaned**."
+        }
+      }
+    }
+  },
+  "selector": {
+    "meals_by": {
+      "options": {
+        "auto": "Automatic (recommended)",
+        "feeder": "Feeder",
+        "home_assistant": "Home Assistant"
+      }
+    },
+    "battery_limit": {
+      "options": {
+        "10": "10%",
+        "20": "20% (recommended)",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%"
+      }
+    },
+    "meals": {
+      "fields": {
+        "time": {
+          "name": "Time"
+        },
+        "portions": {
+          "name": "Portions",
+          "overview_label": "Portions: {value}"
+        },
+        "off": {
+          "name": "Pause this meal"
+        },
+        "days": {
+          "name": "Days"
+        }
+      }
+    },
+    "meal_words": {
+      "options": {
+        "every_day": "Every day",
+        "off": "Off",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
+    },
+    "late_meals": {
+      "options": {
+        "0": "No, only notify",
+        "15": "Up to 15 minutes late",
+        "30": "Up to 30 minutes late (recommended)",
+        "60": "Up to 1 hour late"
+      }
+    },
+    "upkeep_days": {
+      "options": {
+        "0": "Off",
+        "7": "Every week",
+        "14": "Every 2 weeks",
+        "30": "Every 30 days",
+        "60": "Every 60 days",
+        "90": "Every 90 days"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      },
+      "jam": {
+        "name": "Food jam"
+      },
+      "low": {
+        "name": "Food low"
+      },
+      "empty": {
+        "name": "Food empty"
+      },
+      "desiccant": {
+        "name": "Desiccant used up"
+      },
+      "battery_low": {
+        "name": "Battery low"
+      },
+      "stuck": {
+        "name": "Device stuck"
+      }
+    },
+    "button": {
+      "feed": {
+        "name": "Feed"
+      },
+      "quick_feed": {
+        "name": "Quick feed"
+      },
+      "refresh": {
+        "name": "Refresh values"
+      },
+      "desiccant_done": {
+        "name": "Desiccant replaced"
+      },
+      "cleaning_done": {
+        "name": "Feeder cleaned"
+      }
+    },
+    "number": {
+      "portions": {
+        "name": "Portions to give"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "voice_times": {
+        "name": "Voice repeats"
+      },
+      "button_portions": {
+        "name": "Button portions"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "feeding": "Feeding",
+          "done": "Done"
+        }
+      },
+      "feed_duration": {
+        "name": "Last feeding duration"
+      },
+      "dispensed": {
+        "name": "Dispensed portions"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "fault_code": {
+        "name": "Fault code"
+      },
+      "last_feed": {
+        "name": "Last feeding",
+        "state_attributes": {
+          "recent": {
+            "name": "Recent feedings"
+          }
+        }
+      },
+      "clock": {
+        "name": "Feeder clock",
+        "state": {
+          "correct": "Correct",
+          "wrong": "Wrong",
+          "not_set": "Not set"
+        }
+      },
+      "next_meal": {
+        "name": "Next meal",
+        "state_attributes": {
+          "today": {
+            "name": "Meals today"
+          }
+        }
+      },
+      "meals_by": {
+        "name": "Meals given by",
+        "state": {
+          "feeder": "Feeder",
+          "home_assistant": "Home Assistant",
+          "pending": "Change not sent to the feeder yet"
+        }
+      },
+      "meal_result": {
+        "name": "Last meal",
+        "state": {
+          "given": "Given",
+          "late": "Given late",
+          "waiting": "Waiting",
+          "missed": "Not given"
+        },
+        "state_attributes": {
+          "meal": {
+            "name": "Meal"
+          },
+          "missed": {
+            "name": "Missed meals"
+          }
+        }
+      },
+      "desiccant_left": {
+        "name": "Desiccant replacement due in",
+        "state_attributes": {
+          "last_done": {
+            "name": "Last done"
+          }
+        }
+      },
+      "cleaning_left": {
+        "name": "Cleaning due in",
+        "state_attributes": {
+          "last_done": {
+            "name": "Last done"
+          }
+        }
+      }
+    },
+    "switch": {
+      "indicator": {
+        "name": "Indicator light"
+      }
+    },
+    "select": {
+      "connection_mode": {
+        "name": "Connection mode",
+        "state": {
+          "auto": "Automatic",
+          "network": "Network only",
+          "bluetooth": "Bluetooth only"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "The feeder is not connected. Nothing was sent."
+    },
+    "meal_not_given": {
+      "message": "Meals not given: {time}. The feeder was not connected, or Home Assistant was off. Feed by hand if needed."
+    },
+    "meal_not_seen": {
+      "message": "No feeding was seen for the {time} meal. Check the feeder."
+    },
+    "meal_unknown": {
+      "message": "It is not known whether the {time} meal was given. Look into the bowl, and feed by hand if needed."
+    },
+    "desiccant_due": {
+      "message": "Time to replace the desiccant. Afterwards press **Desiccant replaced** on the page of the feeder."
+    },
+    "cleaning_due": {
+      "message": "Time to clean the feeder. Afterwards press **Feeder cleaned** on the page of the feeder."
+    }
+  }
+}

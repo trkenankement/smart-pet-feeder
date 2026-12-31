@@ -1,0 +1,62 @@
+name: "Hata bildirimi / Bug report"
+description: "Beklenmeyen davranışı bildirin / Report unexpected behavior"
+title: "[Hata / Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu kayıt herkese açık olabilir. Cihaz kimliklerini, yerel anahtarları, Bluetooth adreslerini, hesap bilgilerini veya redakte edilmemiş günlükleri paylaşmayın. Sentetik örnekler kullanın. Güvenlik açıklarını herkese açık bildirmeyin: [özel bildirim / private report](https://github.com/trkenankement/smart-pet-feeder/security/advisories/new).
+        This report may be public. Use synthetic examples and remove private information.
+  - type: input
+    id: version
+    attributes:
+      label: "Uygulama sürümü / App version"
+      placeholder: "2027.01"
+    validations:
+      required: true
+  - type: input
+    id: last_working_version
+    attributes:
+      label: "Son çalışan sürüm / Last working version (optional)"
+  - type: input
+    id: environment
+    attributes:
+      label: "Ortam / Environment"
+      description: "Home Assistant sürümü, kurulum türü, mama kabı marka/modeli ve firmware sürümü; bağlantı türü / Home Assistant version, installation type, feeder model and firmware, connection type"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Beklenen davranış / Expected behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Gerçek davranış / Actual behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Tekrarlama adımları / Steps to reproduce"
+      description: "Sentetik veya anonimleştirilmiş örnekle / Using synthetic or anonymized examples"
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Ek bilgi / Additional context (optional)"
+      description: "Kişisel bilgi ve gizli değer içermeyen kısa hata mesajı veya ekran görüntüsü / Redacted error excerpt or screenshot only"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Gizlilik / Privacy"
+      options:
+        - label: "Paylaştığım içerikte gerçek kişisel belge, kimlik, parola veya erişim anahtarı yok. / I have removed private documents, identifiable details, passwords and access keys."
+          required: true

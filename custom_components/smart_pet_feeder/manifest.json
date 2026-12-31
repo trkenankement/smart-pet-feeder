@@ -1,0 +1,15 @@
+{
+  "domain": "smart_pet_feeder",
+  "name": "Smart Pet Feeder",
+  "after_dependencies": ["tuya"],
+  "codeowners": ["@trkenankement"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/trkenankement/smart-pet-feeder",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/trkenankement/smart-pet-feeder/issues",
+  "loggers": ["tinytuya"],
+  "requirements": ["tinytuya>=1.22.0,<2", "tuya-device-sharing-sdk>=0.2.15"],
+  "version": "2027.01"
+}

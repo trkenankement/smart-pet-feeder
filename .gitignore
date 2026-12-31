@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+# Recordings and keys do not belong here.
+*.jsonl
+*.pcap*
+*token*.txt
+devices.json
+tinytuya.json
+snapshot.json
+
+# Local credentials and transient QA output
+.env.*
+!.env.example
+*.log
+.coverage
+htmlcov/
+.pytest-artifacts/

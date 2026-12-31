@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mama kabı ekle",
+        "menu_options": {
+          "qr": "QR kod okut (kolay)",
+          "manual": "Bilgileri elle gir"
+        }
+      },
+      "qr": {
+        "title": "Kullanıcı kodu",
+        "description": "Kap önce Smart Life ya da Tuya Smart uygulamasında çalışıyor olmalı. Uygulamada Ben > Ayarlar > Hesap ve Güvenlik > Kullanıcı Kodu bölümünü açın.",
+        "data": {
+          "user_code": "Kullanıcı kodu"
+        }
+      },
+      "scan": {
+        "title": "QR kodu okutun",
+        "description": "Kodu uygulamanın tarayıcısıyla okutup onaylayın, sonra Gönder’e basın. Bu giriş kabın anahtarını okumak için bir kez kullanılır ve saklanmaz.",
+        "data": {
+          "qr": "QR kod"
+        }
+      },
+      "pick": {
+        "title": "Kabı seçin",
+        "description": "Kap tek bir yerel bağlantı kabul ediyor olabilir. Önce Tuya Local ya da LocalTuya içinde devre dışı bırakın. Adresin bulunması 20 saniye sürebilir.",
+        "data": {
+          "device_id": "Mama kabı"
+        }
+      },
+      "address": {
+        "title": "Kabın adresi",
+        "description": "Alan boşsa IP adresine modeminizden bakın. Bu adresi modemde kaba sabitleyin.",
+        "data": {
+          "host": "IP adresi"
+        }
+      },
+      "manual": {
+        "title": "Bilgileri girin",
+        "description": "Kap tek bir yerel bağlantı kabul ediyor olabilir. Önce Tuya Local ya da LocalTuya içinde devre dışı bırakın.",
+        "data": {
+          "model": "Model",
+          "host": "IP adresi",
+          "device_id": "Cihaz kimliği",
+          "local_key": "Yerel anahtar"
+        }
+      },
+      "reconfigure": {
+        "title": "Bağlantıyı değiştir",
+        "description": "Kap uygulamaya yeniden eklenince yerel anahtar değişir. Aynı kalacaksa boş bırakın.",
+        "data": {
+          "host": "IP adresi",
+          "local_key": "Yeni yerel anahtar"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kaba bu adresten ulaşılamıyor.",
+      "invalid_auth": "Yerel anahtar bu kaba uymuyor.",
+      "user_code": "Tuya bu kullanıcı kodunu kabul etmedi.",
+      "not_scanned": "Kod henüz okutulup onaylanmadı ya da süresi doldu.",
+      "cloud": "Tuya’ya ulaşılamıyor."
+    },
+    "abort": {
+      "already_configured": "Bu kap zaten kurulu.",
+      "reconfigure_successful": "Bağlantı değiştirildi.",
+      "no_feeders": "Bu hesapta mama kabı yok.",
+      "unsupported": "{name} henüz desteklenmiyor. Eklenmesini istemek için şu bilgilerle kayıt açın.\n\nÜrün kimliği: {product_id}\n\n{data_points}"
+    }
+  },
+  "config_subentries": {
+    "meal": {
+      "entry_type": "Öğünler",
+      "initiate_flow": {
+        "user": "Öğünler"
+      },
+      "step": {
+        "user": {
+          "title": "Öğünler",
+          "description": "Değişiklikler **Kaydet**’e basınca geçerli olur. Kap bağlı değilse bağlanınca gönderilir.",
+          "data": {
+            "meals": "Öğün listesi"
+          },
+          "submit": "Kaydet"
+        }
+      },
+      "error": {
+        "no_time": "Her öğünün saatini girin.",
+        "same_time": "Aynı saatte iki öğün olamaz.",
+        "no_days": "Her öğün için en az bir gün seçin.",
+        "every_day": "“Her gün” seçiliyken başka gün seçmeyin.",
+        "too_many": "Kap en çok {max_meals} öğün tutabiliyor."
+      },
+      "abort": {
+        "saved": "Öğünler kaydedildi."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ayarlar",
+        "description": "Öğünleri entegrasyon sayfasındaki **Öğünler** düğmesinden düzenleyin.",
+        "data": {
+          "meals_by": "Öğünleri kim versin?",
+          "battery_limit": "Otomatik için pil sınırı",
+          "late_meals": "Kaçan öğün geç verilsin mi?",
+          "desiccant_days": "Nem alıcı değişimini hatırlat",
+          "cleaning_days": "Kabın temizliğini hatırlat"
+        },
+        "data_description": {
+          "meals_by": "**Otomatik:** Pil yeterliyse kap, pil azalınca Home Assistant verir.\n\n**Kap:** Plan kabın içinde çalışır, Home Assistant ya da ağ kapalıyken de mama verilir.\n\n**Home Assistant:** Kaptaki plan kapatılır. Home Assistant kapanmadan ya da yeniden başlamadan önce öğünleri kaba bırakır, açılınca geri alır.",
+          "battery_limit": "Pil bu sınırın altına inince ya da kap pil düşük deyince öğünleri Home Assistant verir. Pil sınırın 10 puan üstüne çıkınca yeniden kap verir. Kap pil bilgisi göndermezse değişiklik olmaz.",
+          "late_meals": "Öğün saatinde Home Assistant kapalıysa ya da kap bağlı değilse, Home Assistant öğünü ilk fırsatta bir kez verir; en çok bu kadar geç. Süre geçerse yalnız bildirim gelir.",
+          "desiccant_days": "Günler **Nem alıcı değişti** düğmesine son basıştan sayılır.",
+          "cleaning_days": "Günler **Kap temizlendi** düğmesine son basıştan sayılır."
+        }
+      }
+    }
+  },
+  "selector": {
+    "meals_by": {
+      "options": {
+        "auto": "Otomatik (önerilen)",
+        "feeder": "Kap",
+        "home_assistant": "Home Assistant"
+      }
+    },
+    "battery_limit": {
+      "options": {
+        "10": "%10",
+        "20": "%20 (önerilen)",
+        "30": "%30",
+        "40": "%40",
+        "50": "%50"
+      }
+    },
+    "meals": {
+      "fields": {
+        "time": {
+          "name": "Saat"
+        },
+        "portions": {
+          "name": "Porsiyon",
+          "overview_label": "{value} porsiyon"
+        },
+        "off": {
+          "name": "Öğünü geçici olarak durdur"
+        },
+        "days": {
+          "name": "Günler"
+        }
+      }
+    },
+    "meal_words": {
+      "options": {
+        "every_day": "Her gün",
+        "off": "Kapalı",
+        "mon": "Pzt",
+        "tue": "Sal",
+        "wed": "Çar",
+        "thu": "Per",
+        "fri": "Cum",
+        "sat": "Cmt",
+        "sun": "Paz"
+      }
+    },
+    "late_meals": {
+      "options": {
+        "0": "Hayır, yalnız haber ver",
+        "15": "En çok 15 dakika geç",
+        "30": "En çok 30 dakika geç (önerilen)",
+        "60": "En çok 1 saat geç"
+      }
+    },
+    "upkeep_days": {
+      "options": {
+        "0": "Kapalı",
+        "7": "Haftada bir",
+        "14": "2 haftada bir",
+        "30": "30 günde bir",
+        "60": "60 günde bir",
+        "90": "90 günde bir"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Bağlantı"
+      },
+      "jam": {
+        "name": "Mama sıkışması"
+      },
+      "low": {
+        "name": "Mama azaldı"
+      },
+      "empty": {
+        "name": "Mama bitti"
+      },
+      "desiccant": {
+        "name": "Nem alıcı tükendi"
+      },
+      "battery_low": {
+        "name": "Pil düşük"
+      },
+      "stuck": {
+        "name": "Cihaz takıldı"
+      }
+    },
+    "button": {
+      "feed": {
+        "name": "Mama ver"
+      },
+      "quick_feed": {
+        "name": "Hızlı besle"
+      },
+      "refresh": {
+        "name": "Değerleri sor"
+      },
+      "desiccant_done": {
+        "name": "Nem alıcı değişti"
+      },
+      "cleaning_done": {
+        "name": "Kap temizlendi"
+      }
+    },
+    "number": {
+      "portions": {
+        "name": "Verilecek porsiyon"
+      },
+      "volume": {
+        "name": "Ses düzeyi"
+      },
+      "voice_times": {
+        "name": "Ses tekrarı"
+      },
+      "button_portions": {
+        "name": "Düğme porsiyonu"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Besleme durumu",
+        "state": {
+          "standby": "Bekliyor",
+          "feeding": "Mama veriyor",
+          "done": "Tamamlandı"
+        }
+      },
+      "feed_duration": {
+        "name": "Son besleme süresi"
+      },
+      "dispensed": {
+        "name": "Verilen porsiyon"
+      },
+      "battery": {
+        "name": "Pil"
+      },
+      "fault_code": {
+        "name": "Arıza kodu"
+      },
+      "last_feed": {
+        "name": "Son besleme",
+        "state_attributes": {
+          "recent": {
+            "name": "Son beslemeler"
+          }
+        }
+      },
+      "clock": {
+        "name": "Kabın saati",
+        "state": {
+          "correct": "Doğru",
+          "wrong": "Yanlış",
+          "not_set": "Ayarlı değil"
+        }
+      },
+      "next_meal": {
+        "name": "Sonraki öğün",
+        "state_attributes": {
+          "today": {
+            "name": "Bugünün öğünleri"
+          }
+        }
+      },
+      "meals_by": {
+        "name": "Öğünleri veren",
+        "state": {
+          "feeder": "Kap",
+          "home_assistant": "Home Assistant",
+          "pending": "Değişiklik kaba gönderilemedi"
+        }
+      },
+      "meal_result": {
+        "name": "Son öğünün durumu",
+        "state": {
+          "given": "Verildi",
+          "late": "Geç verildi",
+          "waiting": "Bekleniyor",
+          "missed": "Verilmedi"
+        },
+        "state_attributes": {
+          "meal": {
+            "name": "Öğün"
+          },
+          "missed": {
+            "name": "Kaçan öğünler"
+          }
+        }
+      },
+      "desiccant_left": {
+        "name": "Nem alıcı değişimine kalan",
+        "state_attributes": {
+          "last_done": {
+            "name": "Son yapılan"
+          }
+        }
+      },
+      "cleaning_left": {
+        "name": "Temizliğe kalan",
+        "state_attributes": {
+          "last_done": {
+            "name": "Son yapılan"
+          }
+        }
+      }
+    },
+    "switch": {
+      "indicator": {
+        "name": "Gösterge ışığı"
+      }
+    },
+    "select": {
+      "connection_mode": {
+        "name": "Bağlantı yolu",
+        "state": {
+          "auto": "Otomatik",
+          "network": "Yalnız ağ",
+          "bluetooth": "Yalnız Bluetooth"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Kap bağlı değil. Hiçbir şey gönderilmedi."
+    },
+    "meal_not_given": {
+      "message": "Verilemeyen öğün: {time}. O saatte kap bağlı değildi ya da Home Assistant kapalıydı. Gerekirse elle mama verin."
+    },
+    "meal_not_seen": {
+      "message": "{time} öğünü için besleme görülmedi. Kabı kontrol edin."
+    },
+    "meal_unknown": {
+      "message": "{time} öğününün verilip verilmediği bilinmiyor. Kaba bakın, gerekirse elle mama verin."
+    },
+    "desiccant_due": {
+      "message": "Nem alıcıyı değiştirme zamanı geldi. Değiştirince kabın sayfasındaki **Nem alıcı değişti** düğmesine basın."
+    },
+    "cleaning_due": {
+      "message": "Kabı temizleme zamanı geldi. Temizleyince kabın sayfasındaki **Kap temizlendi** düğmesine basın."
+    }
+  }
+}

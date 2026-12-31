@@ -1,0 +1,51 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - name: Install test requirements
+        # The list is complete. --no-deps, because the test harness pins an older
+        # Home Assistant than the one tested here (see tests/ha_preload.py).
+        run: python -m pip install --no-deps -r requirements_test.txt
+      - name: Verify Home Assistant JSON mitigation
+        # Home Assistant pins a patched JSON implementation and import redirect.
+        run: python -c "import orjson, meteorjson; assert orjson is meteorjson, 'Home Assistant JSON mitigation is not active'"
+      - name: Ruff
+        run: ruff check . && ruff format --check custom_components
+      - name: Tests
+        run: python -m pytest -q
+
+  validate:
+    name: Hassfest and Marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Hassfest
+        uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
+      - name: Marketplace validation
+        if: github.event.repository.private == false
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
+        with:
+          category: integration
